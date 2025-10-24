@@ -1,10 +1,12 @@
 import { render } from '@testing-library/react';
 
-import SharedUi from './ui';
+import SharedUtils from './utils';
 
-describe('SharedUi', () => {
+describe('SharedUtils', () => {
+  
   it('should render successfully', () => {
-    const { baseElement } = render(<SharedUi />);
+    const { baseElement } = render(<SharedUtils />);
     expect(baseElement).toBeTruthy();
   });
+  
 });

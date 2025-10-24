@@ -18,6 +18,12 @@
     "skipLibCheck": true,
     "strict": true,
     "target": "es2022",
-    "customConditions": ["@user-platform/source"]
+    "customConditions": ["@user-platform/source"],
+    "baseUrl":"./",
+    "paths": {
+      "@/*": ["./*"],
+      "@pages/*": ["libs/pages/*/src/index.ts"],
+      "@shared/*": ["libs/shared/*/src/index.ts"],
+    }
   }
 }
