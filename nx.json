@@ -90,6 +90,11 @@
         "e2eTestRunner": "none",
         "unitTestRunner": "jest"
       }
+    },
+    "@nx/react": {
+      "library": {
+        "unitTestRunner": "jest"
+      }
     }
   }
 }
