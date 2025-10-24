@@ -5,6 +5,9 @@
   "references": [
     {
       "path": "./apps/console"
+    },
+    {
+      "path": "./apps/user-dashboard"
     }
   ]
 }

@@ -14,7 +14,6 @@
     ],
     "sharedGlobals": ["{workspaceRoot}/.github/workflows/ci.yml"]
   },
-  "nxCloudId": "68fb48e7f3953438876ec822",
   "plugins": [
     {
       "plugin": "@nx/js/typescript",
@@ -54,16 +53,42 @@
       }
     }
   ],
+  "defaultBase": "main",
   "targetDefaults": {
+    "build": {
+      "cache": true,
+      "dependsOn": ["^build"],
+      "inputs": ["production", "^production", "{projectRoot}/next.config.mjs"],
+      "outputs": ["{projectRoot}/.next", "{projectRoot}/out"]
+    },
+    "dev": {
+      "cache": false
+    },
+    "typecheck": {
+      "cache": true,
+      "inputs": ["default", "^default"],
+      "outputs": [
+        "{projectRoot}/tsconfig.tsbuildinfo",
+        "{projectRoot}/**/*.d.ts"
+      ]
+    },
     "test": {
       "dependsOn": ["^build"]
+    },
+    "lint": {
+      "cache": true,
+      "inputs": ["default", "{workspaceRoot}/eslint.config.mjs"]
     }
   },
+  "parallel": 3,
+  "cacheDirectory": "node_modules/.cache/nx",
   "generators": {
     "@nx/next": {
       "application": {
         "style": "tailwind",
-        "linter": "eslint"
+        "linter": "eslint",
+        "e2eTestRunner": "none",
+        "unitTestRunner": "jest"
       }
     }
   }
